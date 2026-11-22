@@ -1,14 +1,17 @@
 from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
 from langchain_core.tools import tool
-from langgraph.checkpoint.memory import MemorySaver
+import sqlite3
+from pathlib import Path
+from langgraph.checkpoint.sqlite import SqliteSaver
 from langchain.agents import create_agent
 
 load_dotenv()
 
 llm = init_chat_model("google_genai:gemini-3.5-flash-lite")
 
-# memory = MemorySaver()
+conn = sqlite3.connect(Path(__file__).parent / "checkpoints.db", check_same_thread=False)
+memory = SqliteSaver(conn)
 
 @tool
 def calculate_income_tax(annual_income: float):
@@ -64,7 +67,7 @@ tax_agent = create_agent(
     llm,
     tools,
     system_prompt=SYSTEM_PROMPT,
-    # checkpointer=memory
+    checkpointer=memory
 )
 
 

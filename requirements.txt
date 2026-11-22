@@ -22,9 +22,11 @@ langchain-text-splitters
 langchain-core
 numpy
 langchain-experimental
+langgraph-checkpoint-sqlite
 mcp
 typing_extensions
 openai
 beautifulsoup4
 dotenv
 plotly
+requests
