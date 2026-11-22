@@ -2,9 +2,12 @@ from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
 from langchain_core.tools import tool
 import sqlite3
+from datetime import datetime
 from pathlib import Path
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langchain.agents import create_agent
+from langchain.agents.middleware import dynamic_prompt, ModelRequest
+from langchain.agents.middleware import ToolCallLimitMiddleware
 
 load_dotenv()
 
@@ -12,6 +15,12 @@ llm = init_chat_model("google_genai:gemini-3.5-flash-lite")
 
 conn = sqlite3.connect(Path(__file__).parent / "checkpoints.db", check_same_thread=False)
 memory = SqliteSaver(conn)
+
+@dynamic_prompt
+def dynamic_system_prompt(request: ModelRequest) -> str:
+    current_date = datetime.now().strftime("%Y-%m-%d")
+    return f"{SYSTEM_PROMPT}\n\nToday's date is: {current_date}."
+
 
 @tool
 def calculate_income_tax(annual_income: float):
@@ -67,7 +76,11 @@ tax_agent = create_agent(
     llm,
     tools,
     system_prompt=SYSTEM_PROMPT,
-    checkpointer=memory
+    checkpointer=memory,
+    # middleware=[
+    #     dynamic_system_prompt,
+    #     ToolCallLimitMiddleware(thread_limit=2, run_limit=1, exit_behavior='continue')
+    # ],
 )
 
 
