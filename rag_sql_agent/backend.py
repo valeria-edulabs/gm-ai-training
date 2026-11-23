@@ -4,15 +4,16 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.checkpoint.memory import MemorySaver
 from langchain.agents import create_agent
 from langchain_community.agent_toolkits import SQLDatabaseToolkit
-
+from langchain.chat_models import init_chat_model
 
 
 load_dotenv()
 
 memory = MemorySaver()
 
-llm = ChatGoogleGenerativeAI(model="gemini-flash-lite-latest")
-llm_for_query_checker = ChatGoogleGenerativeAI(model="gemini-flash-lite-latest")
+llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
+# llm = init_chat_model("google_genai:gemini-3.5-flash-lite")
+llm_for_query_checker = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
 
 
 
