@@ -31,3 +31,5 @@ beautifulsoup4
 dotenv
 plotly
 requests
+deepagents
+tavily
