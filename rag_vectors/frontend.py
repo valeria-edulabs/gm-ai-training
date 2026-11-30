@@ -4,8 +4,8 @@ import os
 
 # Adjust path to import backend correctly
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-# from rag_vectors.backend import stream
-from rag_vectors.backend_2step import stream
+from rag_vectors.backend import stream
+
 
 st.set_page_config(
     page_title="Mortgage data RAG Agent",

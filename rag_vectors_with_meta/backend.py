@@ -11,7 +11,7 @@ from langchain_community.query_constructors.chroma import ChromaTranslator
 from langchain_classic.tools.retriever import create_retriever_tool
 
 load_dotenv()
-llm = ChatGoogleGenerativeAI(model="gemini-flash-lite-latest")
+llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
 
 
 memory = MemorySaver()
